@@ -1,11 +1,12 @@
 package dev.livingseasons.arms;
 
+import dev.flintfall.Flintfall;
 import dev.livingseasons.gun.Guns;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
 
 import java.util.List;
@@ -20,7 +21,7 @@ public class AmmoBox extends Bag {
 	@Override
 	public boolean takes(ItemStack s) {
 		return Stream.of("pistol_round", "rifle_round", "heavy_round", "shotgun_shell", "musket_ball").anyMatch(a -> s.is(Guns.ITEMS.get(a)))
-			|| s.is(Arms.ROCKET) || s.is(Arms.HAND_GRENADE) || s.is(Arms.TRANQUILIZER_DART) || s.is(Items.ARROW) || s.is(Items.SPECTRAL_ARROW) || s.is(Items.TIPPED_ARROW) || s.is(Power.battery());
+			|| s.is(Arms.ROCKET) || s.is(Arms.HAND_GRENADE) || s.is(Arms.TRANQUILIZER_DART) || s.is(ItemTags.ARROWS) || s.is(Flintfall.item("loose_stone")) || s.is(Power.battery());
 	}
 
 	/** A box that is open just now is left alone: what is on the screen would overwrite it. */

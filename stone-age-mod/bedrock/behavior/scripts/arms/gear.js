@@ -1,7 +1,7 @@
 import { world, system, EquipmentSlot } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { NAMES } from "../guns/table.js";
-import { AMMO, BOX, content, draw, free, giveOut, hand, owns, say, write } from "./hands.js";
+import { AMMO, ARROWS, BOX, PEBBLE, content, draw, free, giveOut, hand, owns, say, write } from "./hands.js";
 
 /** What one wears or holds up against bullets, what runs on a battery, and the Ammo Box. */
 const VEST = "ls:bulletproof_vest", HELMET = "ls:combat_helmet", SHIELD = "ls:riot_shield", GOGGLES = "ls:night_vision_goggles", BATTERY = "ls:battery";
@@ -102,7 +102,7 @@ export function tick() {
 
 // ------------------------------------------------------------------ the Ammo Box
 
-const HOLDS = 1728, NAME = { ...Object.fromEntries(Object.entries(NAMES).map(([k, v]) => ["ls:" + k.replace("ls:", ""), v])), "ls:launcher_rocket": "Launcher Rocket", "ls:hand_grenade": "Hand Grenade", "ls:tranquilizer_dart": "Tranquilizer Dart", "minecraft:arrow": "Arrow", "ls:battery": "Battery" };
+const HOLDS = 1728, NAME = { ...Object.fromEntries(Object.entries(NAMES).map(([k, v]) => ["ls:" + k.replace("ls:", ""), v])), "ls:launcher_rocket": "Launcher Rocket", "ls:hand_grenade": "Hand Grenade", "ls:tranquilizer_dart": "Tranquilizer Dart", "minecraft:arrow": "Arrow", "ls:battery": "Battery", [PEBBLE]: "Loose Stone", ...Object.fromEntries(ARROWS.map((id) => [id, id.slice(10).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())])) };
 export const nameOf = (id) => NAME[id] ?? id;
 const all = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 

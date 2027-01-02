@@ -1,5 +1,6 @@
 import { world, system, BlockVolume, ItemStack, EquipmentSlot } from "@minecraft/server";
-import { F, T, say, tell, free, bag, held, setHeld, use, give, wear, stack, drop, pack, unpack, nameOf } from "./store.js";
+import { F, T, say, tell, free, held, setHeld, use, give, wear, stack, drop, pack, unpack, nameOf } from "./store.js";
+import { PEBBLE, take } from "../arms/hands.js";
 import { SPEARS } from "./places.js";
 import { SPEAR_DAMAGE } from "./words.js";
 
@@ -29,18 +30,10 @@ export function released(p, item) {
   const n = system.currentTick - t;
   if (SPEARS.includes(id)) return n >= 10 ? void spear(p, h) : undefined;
   if (id !== "flintfall:sling" || n < 8) return;
-  const c = bag(p), i = Array.from({ length: c.size }, (_, k) => k).find((k) => c.getItem(k)?.typeId === "flintfall:loose_stone");
-  if (i === undefined && !free(p)) return say(p, "no_stones");
-  if (!free(p)) {
-    const s = c.getItem(i);
-    if (s.amount > 1) {
-      s.amount--;
-      c.setItem(i, s);
-    } else c.setItem(i, undefined);
-  }
+  if (!free(p) && !take(p, PEBBLE)) return say(p, "no_stones");
   const far = Math.min(25, n), e = hurl(p, "flintfall:sling_stone", 0.7 + far * 0.05, 1.5);
   e.setDynamicProperty(HURTS, 2 + far / 10);
-  if (!free(p)) e.setDynamicProperty(ITEM, JSON.stringify({ i: "flintfall:loose_stone", n: 1 }));
+  if (!free(p)) e.setDynamicProperty(ITEM, JSON.stringify({ i: PEBBLE, n: 1 }));
   wear(p);
   p.dimension.playSound("random.bow", p.location, { volume: 0.7, pitch: 0.6 });
 }

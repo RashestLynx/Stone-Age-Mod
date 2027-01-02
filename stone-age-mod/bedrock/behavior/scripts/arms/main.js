@@ -12,7 +12,7 @@ import * as Turret from "./turret.js";
 import * as Tools from "./tools.js";
 import * as Down from "./down.js";
 import * as Gear from "./gear.js";
-import { add, free, hand, pay, say, take, wear } from "./hands.js";
+import { add, arrow, free, hand, pay, say, take, wear } from "./hands.js";
 
 /** Everything that is not a gun: what is swung, thrown, launched, laid or carried. */
 const ARMS = { "ls:rocket_launcher": true, "ls:grenade_launcher": true, "ls:flamethrower": true, "ls:chainsaw": true, "ls:tactical_crossbow_full": true, "ls:tranquilizer_gun": true, "ls:taser": false };
@@ -92,8 +92,9 @@ export function letGo(p) {
 function shoot(p, ticks) {
   const t = ticks / 20, power = Math.min(1, (t * t + t * 2) / 3);
   if (power < 0.1) return;
-  if (!free(p) && !take(p, "minecraft:arrow", 1)) return say(p, "§cNeeds an Arrow");
-  const look = p.getViewDirection(), a = p.dimension.spawnEntity("minecraft:arrow", add(p.getHeadLocation(), look, 1)), fly = a.getComponent("minecraft:projectile");
+  const id = arrow(p);
+  if (!id || (!free(p) && !take(p, id))) return say(p, "§cNeeds an Arrow");
+  const look = p.getViewDirection(), a = p.dimension.spawnEntity(id, add(p.getHeadLocation(), look, 1)), fly = a.getComponent("minecraft:projectile");
   fly.owner = p;
   fly.shoot({ x: look.x * power * 4.5, y: look.y * power * 4.5, z: look.z * power * 4.5 });
   p.dimension.playSound("random.bow", p.location, { pitch: 1.3 });

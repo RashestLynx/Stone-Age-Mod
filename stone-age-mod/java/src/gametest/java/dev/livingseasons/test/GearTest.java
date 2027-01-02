@@ -1,5 +1,6 @@
 package dev.livingseasons.test;
 
+import dev.flintfall.Flintfall;
 import dev.livingseasons.arms.*;
 import dev.livingseasons.gun.Gun;
 import dev.livingseasons.gun.Guns;
@@ -421,7 +422,34 @@ public class GearTest {
 					gun.inventoryTick(level, p, EquipmentSlot.MAINHAND);
 					c.check(gun.get(Guns.LOADED) == 17 && in(box) == 15, "and loads straight from it", gun.get(Guns.LOADED) + " " + in(box));
 					AmmoBox b = (AmmoBox) Arms.AMMO_BOX;
-					c.check(AmmoBox.has(p, Arms.ROCKET) && b.takes(new ItemStack(Items.ARROW)) && !b.takes(new ItemStack(Items.DIRT)) && !b.takes(new ItemStack(Arms.BOOK_BAG)), "only what can be shot goes into it", "");
+					c.check(AmmoBox.has(p, Arms.ROCKET) && b.takes(new ItemStack(Items.ARROW)) && b.takes(new ItemStack(Items.SPECTRAL_ARROW)) && !b.takes(new ItemStack(Items.DIRT)) && !b.takes(new ItemStack(Arms.BOOK_BAG)), "only what can be shot goes into it", "");
+					for (String m : List.of("copper", "bronze", "bismuth_bronze", "black_bronze", "iron", "steel")) c.check(b.takes(new ItemStack(Flintfall.item(m + "_arrow"))), "arrows with a metal tip go into it", m);
+					// The sling
+					Item stone = Flintfall.item("loose_stone");
+					p.getInventory().clearContent();
+					ItemStack sling = give(p, Flintfall.item("sling"), 1), stones = box(new ItemStack(stone, 2));
+					c.check(b.takes(new ItemStack(stone)), "loose stones go into it", "");
+					c.check(!AmmoBox.has(p, stone) && sling.use(level, p, InteractionHand.MAIN_HAND) == InteractionResult.FAIL, "a sling needs a stone", "");
+					p.getInventory().setItem(12, stones);
+					sling.use(level, p, InteractionHand.MAIN_HAND);
+					sling.releaseUsing(level, p, sling.getUseDuration(p) - 20);
+					p.stopUsingItem();
+					c.check(in(stones) == 1, "a sling takes its stone out of the box", in(stones));
+					level.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.AbstractArrow.class, new AABB(at).inflate(12)).forEach(Entity::discard);
+					// Both bows shoot the arrow with the metal tip
+					for (Item kind : List.of(Arms.COMPOUND_BOW, Arms.TACTICAL_CROSSBOW)) {
+						p.getInventory().clearContent();
+						ItemStack s = give(p, kind, 1);
+						p.getInventory().setItem(9, new ItemStack(Flintfall.item("steel_arrow"), 2));
+						s.use(level, p, InteractionHand.MAIN_HAND);
+						s.onUseTick(level, p, s.getUseDuration(p) - 40);
+						s.releaseUsing(level, p, s.getUseDuration(p) - 40);
+						p.stopUsingItem();
+						if (CrossbowItem.isCharged(s)) s.use(level, p, InteractionHand.MAIN_HAND);
+						var shot = level.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.AbstractArrow.class, new AABB(at).inflate(12));
+						c.check(shot.size() == 1 && shot.getFirst().getPickupItemStackOrigin().is(Flintfall.item("steel_arrow")) && p.getInventory().getItem(9).getCount() == 1, "shoots a steel arrow", kind + " " + shot);
+						shot.forEach(Entity::discard);
+					}
 					p.discard();
 					c.done(h);
 				});

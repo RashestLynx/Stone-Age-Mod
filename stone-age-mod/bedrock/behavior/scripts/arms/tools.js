@@ -2,7 +2,7 @@ import { world, system, EntityDamageCause, EquipmentSlot, ItemStack } from "@min
 import * as Bombs from "./bombs.js";
 import * as Down from "./down.js";
 import * as Gear from "./gear.js";
-import { add, draw, free, hand, owns, pay, say, wear } from "./hands.js";
+import { add, arrow, draw, free, hand, owns, pay, say, wear } from "./hands.js";
 
 /** What is shot, thrown or pulled and is no gun: crossbow, taser, tranquilizer gun, and grappling hook. */
 const MAIN = EquipmentSlot.Mainhand, now = () => system.currentTick;
@@ -27,17 +27,18 @@ export function start() {
 
 // ------------------------------------------------------------------ the crossbow
 
-const EMPTY = "ls:tactical_crossbow", LOADED = "ls:tactical_crossbow_full", LOADS = 12;
+const EMPTY = "ls:tactical_crossbow", LOADED = "ls:tactical_crossbow_full", LOADS = 12, WITH = "ls:with";
 /** By player: since when they draw it, and when they used it last. */
 const bows = new Map();
 
 /** The same one, loaded or not: what it went through, its enchantments and its sight stay. */
-function turn(s, id) {
+function turn(s, id, arrow) {
   const o = new ItemStack(id), a = s.getComponent("minecraft:durability"), b = o.getComponent("minecraft:durability");
   if (a && b) b.damage = a.damage;
   o.nameTag = s.nameTag;
   o.setLore(s.getLore());
   for (const k of s.getDynamicPropertyIds()) o.setDynamicProperty(k, s.getDynamicProperty(k));
+  o.setDynamicProperty(WITH, arrow);
   const from = s.getComponent("minecraft:enchantable")?.getEnchantments() ?? [];
   if (from.length) o.getComponent("minecraft:enchantable")?.addEnchantments(from);
   return o;
@@ -47,10 +48,11 @@ function load(p, b) {
   if (hand(p)?.typeId !== EMPTY) return void bows.delete(p.id);
   if (now() - b.since < LOADS) return;
   delete b.since;
-  if (!free(p) && !draw(p, "minecraft:arrow", 1)) return;
+  const id = arrow(p);
+  if (!id || (!free(p) && !draw(p, id, 1))) return;
   // Whoever goes on holding the button does not want to shoot yet.
   b.last = now() + 4;
-  p.getComponent("minecraft:equippable").setEquipment(MAIN, turn(hand(p), LOADED));
+  p.getComponent("minecraft:equippable").setEquipment(MAIN, turn(hand(p), LOADED, id));
   p.dimension.playSound("crossbow.loading.end", p.location);
   say(p, "Loaded");
 }
@@ -60,7 +62,7 @@ function loose(p) {
   bows.set(p.id, b);
   b.last = now();
   if (held) return;
-  const look = p.getViewDirection(), a = p.dimension.spawnEntity("minecraft:arrow", add(p.getHeadLocation(), look, 1)), fly = a.getComponent("minecraft:projectile");
+  const look = p.getViewDirection(), a = p.dimension.spawnEntity(hand(p).getDynamicProperty(WITH) ?? "minecraft:arrow", add(p.getHeadLocation(), look, 1)), fly = a.getComponent("minecraft:projectile");
   fly.owner = p;
   fly.shoot({ x: look.x * 4.6, y: look.y * 4.6, z: look.z * 4.6 });
   p.dimension.playSound("crossbow.shoot", p.location);
@@ -71,7 +73,7 @@ function loose(p) {
 
 export function held(p, item) {
   if (item?.typeId !== EMPTY) return;
-  if (!free(p) && !owns(p, "minecraft:arrow")) return click(p), say(p, "§cNeeds an Arrow");
+  if (!arrow(p)) return click(p), say(p, "§cNeeds an Arrow");
   bows.set(p.id, { since: now() });
   p.dimension.playSound("crossbow.loading.start", p.location);
 }

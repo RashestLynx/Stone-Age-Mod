@@ -26,10 +26,10 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.40.2) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.40.3) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
 | **Controller add-on, Java** (1.0.1) | Optional: play the Java version with an Xbox, PlayStation or Switch [controller](#controller). Goes into the `mods` folder next to the mod | **[⬇ stone-age-controller-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-controller-java.jar)** |
-| **Stone Age Mod, Bedrock** (1.43.1) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.43.2) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -45,7 +45,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.40.2** | **1.43.1** | Fixed on Java: the days of winter you have lived through and the goal of getting through your first winter were saved under the same name, so one could overwrite the other |
+| **1.40.3** | **1.43.2** | The ammo box also holds metal-tipped arrows and loose stones, and the sling takes its stones out of it. On Bedrock the compound bow and the tactical crossbow now shoot metal-tipped arrows, as they already did on Java |
+| 1.40.2 | 1.43.1 | Fixed on Java: the days of winter you have lived through and the goal of getting through your first winter were saved under the same name, so one could overwrite the other |
 | 1.40.1 | 1.43.1 | [Trees](#falling-trees) fall at the first cut, wherever you cut them: tall ones, thick ones, bare ones, and ones that grew side by side |
 | 1.40.0 | 1.43.0 | [A steam train](#trains) with passenger and freight cars that runs on rails, a [war chariot](#wagons-and-trailers) for two horses, a [photo camera](#inventions) that takes black and white pictures, and a [record player](#inventions) with three records of its own. |
 | 1.39.0 | 1.42.0 | [Seven ages that have to be climbed](#from-the-stone-age-to-today): nothing of a later age works before you get there. [Eighteen new enemies](#enemies-of-each-age), smarter in every age, from bronze raiders to war robots. The [Middle Ages](#iron-age-and-middle-ages): knight armor, a castle gate, a drawbridge, a catapult and a printing press. [Ten inventions](#inventions): a plow, a steam engine, a telegraph, light bulbs, a radio, a computer, a drone and more. A chainsaw fells big trees at once. Fourteen new [weapons, traps and pieces of gear](#turrets-and-gear): a taser, a tranquilizer gun, a tactical crossbow, a mortar, a claymore, a door charge, two turrets that guard your base, armor against bullets, a riot shield, night vision goggles, a grappling hook and an ammo box. Fixed on Bedrock: bombs, rockets and knives no longer fly through walls |
@@ -1709,12 +1710,12 @@ Not every gun takes every attachment. The Gun Handbook says which ones fit.
 | War Hammer | 11 | Slow. Throws back everything around the one it hits |
 | Spiked Bat | 7 | Knocks hard |
 | Throwing Knife | 5 | Throw it, then pick it up again |
-| Compound Bow | | Its arrows fly half as fast again as a bow's |
+| Compound Bow | | Its arrows fly half as fast again as a bow's. It shoots arrows with a metal tip, too |
 | Rocket Launcher | | Shoots Launcher Rockets. A big explosion where they land |
 | Grenade Launcher | | Shoots Hand Grenades, which then go off where they hit |
 | Flamethrower | | Sets everything ahead on fire. One blaze powder lasts two seconds |
 | Chainsaw | 8 | Brings a [whole tree](#falling-trees) down, also when you cut it higher up. Sneak to cut only one log |
-| Tactical Crossbow | | Loads in half the time and shoots half as hard again as a crossbow. The Gunsmith Table puts a sight on it |
+| Tactical Crossbow | | Loads in half the time and shoots half as hard again as a crossbow, also with metal-tipped arrows. The Gunsmith Table puts a sight on it |
 | Taser | 1 | Whoever it hits falls down, twitches and can neither move nor hit for 4 seconds. Reaches 8 blocks. A battery lasts 10 shots |
 | Tranquilizer Gun | | Shoots Tranquilizer Darts. Mobs lie down and sleep for 30 seconds, or until something hurts them. Players get dizzy and slow |
 
@@ -1781,7 +1782,7 @@ There are also [bear traps](#animal-traps) and [barbed wire](#fences).
 |---|---|
 | Sniper Turret | Shoots monsters up to 48 blocks away. Heavy Rounds, 18 damage |
 | Machine Gun Turret | Shoots monsters up to 20 blocks away. Rifle Rounds, 5 damage, very fast |
-| Ammo Box | Holds 27 stacks of ammo. Guns and turrets load straight out of it |
+| Ammo Box | Holds 27 stacks of ammo, also metal-tipped arrows and loose stones. Guns, turrets and the sling load straight out of it |
 | Bulletproof Vest | Bullets do 60 % less |
 | Combat Helmet | Bullets do 20 % less |
 | Riot Shield | Stops blows, bullets and tasers from the front. Hold the right mouse button on Java, sneak on Bedrock |

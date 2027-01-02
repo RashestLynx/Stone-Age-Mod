@@ -1,5 +1,6 @@
 package dev.flintfall;
 
+import dev.livingseasons.arms.AmmoBox;
 import net.minecraft.server.level.ServerLevel;
 import java.util.*;
 import net.minecraft.world.item.equipment.*;
@@ -63,21 +64,20 @@ public final class Comfort {
     }
 
     // ---- sling ----
-    /** Hold and let go to hurl a loose stone from your bags. */
+    /** Hold and let go to hurl a loose stone from your pockets or an Ammo Box. */
     static class Sling extends Item {
         Sling(Properties p) { super(p); }
-        static int ammo(Player p) { for (int i = 0; i < p.getInventory().getContainerSize(); i++) if (p.getInventory().getItem(i).is(Flintfall.item("loose_stone"))) return i; return -1; }
         @Override public ItemUseAnimation getUseAnimation(ItemStack s) { return ItemUseAnimation.BOW; }
         @Override public int getUseDuration(ItemStack s, LivingEntity e) { return 72000; }
         @Override public InteractionResult use(Level l, Player p, InteractionHand h) {
             ItemStack s = p.getItemInHand(h);
-            if (ammo(p) < 0 && !p.hasInfiniteMaterials()) { if (!l.isClientSide()) p.displayClientMessage(Flintfall.msg("no_stones"), true); return InteractionResult.FAIL; }
+            if (!AmmoBox.has(p, Flintfall.item("loose_stone"))) { if (!l.isClientSide()) p.displayClientMessage(Flintfall.msg("no_stones"), true); return InteractionResult.FAIL; }
             p.startUsingItem(h); return InteractionResult.CONSUME;
         }
         @Override public boolean releaseUsing(ItemStack s, Level l, LivingEntity e, int left) {
-            if (!(e instanceof Player p) || l.isClientSide()) return false; int held = Math.min(25, getUseDuration(s, e) - left), i = ammo(p); if (held < 8 || i < 0 && !p.hasInfiniteMaterials()) return false;
+            if (!(e instanceof Player p) || l.isClientSide()) return false; int held = Math.min(25, getUseDuration(s, e) - left); if (held < 8 || AmmoBox.take(p, Flintfall.item("loose_stone"), 1) < 1) return false;
             SpearEntity t = new SpearEntity(l, p, new ItemStack(Flintfall.item("loose_stone")), 2 + held / 10f); t.shootFromRotation(p, p.getXRot(), p.getYRot(), 0, .7f + held * .05f, 1.5f);
-            if (p.hasInfiniteMaterials()) t.pickup = AbstractArrow.Pickup.CREATIVE_ONLY; else p.getInventory().removeItem(i, 1);
+            if (p.hasInfiniteMaterials()) t.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
             l.addFreshEntity(t); s.hurtAndBreak(1, p, (p.getUsedItemHand()).asEquipmentSlot()); l.playSound(null, p, SoundEvents.WITCH_THROW, SoundSource.PLAYERS, .7f, .8f);
             return true;
         }
