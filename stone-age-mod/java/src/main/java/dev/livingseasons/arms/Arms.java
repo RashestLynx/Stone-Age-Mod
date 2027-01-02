@@ -115,6 +115,7 @@ public final class Arms {
 	public static final BlockEntityType<TurretEntity> TURRET = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, LivingSeasons.id("turret"), FabricBlockEntityTypeBuilder.create(TurretEntity::new, SNIPER_TURRET, MACHINE_GUN_TURRET).build());
 	public static final Item GRAPPLING_HOOK = item("grappling_hook", Grapple.Hook::new, launcher(250));
 	public static final Item AMMO_BOX = item("ammo_box", AmmoBox::new, new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+	public static final Item QUIVER = item("quiver", Quiver::new, new Item.Properties().stacksTo(1).component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
 	public static final Item BOOK_BAG = bag("book_bag", 1), BIG_BOOK_BAG = bag("big_book_bag", 2), HIKING_BACKPACK = bag("hiking_backpack", 3), ARMY_BACKPACK = bag("army_backpack", 6);
 
 	private Arms() {

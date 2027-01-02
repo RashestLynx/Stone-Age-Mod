@@ -26,10 +26,10 @@ These links always give you the newest version, with everything in it: seasons, 
 
 | | For | Direct download |
 |---|---|---|
-| **Stone Age Mod, Java** (1.40.3) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
+| **Stone Age Mod, Java** (1.41.0) | Minecraft Java Edition 1.21.11 on Windows, Mac or Linux | **[⬇ stone-age-mod-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)** |
 | **Fabric API** | Needed by the Java version | [⬇ fabric-api-0.141.7+1.21.11.jar](https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.141.7+1.21.11/fabric-api-0.141.7+1.21.11.jar) |
 | **Controller add-on, Java** (1.0.1) | Optional: play the Java version with an Xbox, PlayStation or Switch [controller](#controller). Goes into the `mods` folder next to the mod | **[⬇ stone-age-controller-java.jar](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-controller-java.jar)** |
-| **Stone Age Mod, Bedrock** (1.43.2) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
+| **Stone Age Mod, Bedrock** (1.44.0) | Bedrock 1.26.30 (also written 26.30) or newer on Windows, Android, iPhone and iPad. Consoles by joining a world or Realm that has it | **[⬇ stone-age-mod-bedrock.mcaddon](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)** |
 
 If you had Living Seasons or Living Seasons Tornado, this replaces it. Do not want
 tornadoes? Switch them off in the settings. Every older version, with and without tornadoes, is on the
@@ -45,7 +45,8 @@ world's packs on Bedrock. Furniture, deer and reindeer that are already in your 
 
 | Java | Bedrock | |
 |---|---|---|
-| **1.40.3** | **1.43.2** | The ammo box also holds metal-tipped arrows and loose stones, and the sling takes its stones out of it. On Bedrock the compound bow and the tactical crossbow now shoot metal-tipped arrows, as they already did on Java |
+| **1.41.0** | **1.44.0** | [A quiver](#quiver-and-shoulders) for 9 stacks of arrows that every bow shoots straight out of. Wear it, a bag or an ammo box over your shoulders, beside your backpack, or on your back. On Java bows now also shoot arrows out of the ammo box |
+| 1.40.3 | 1.43.2 | The ammo box also holds metal-tipped arrows and loose stones, and the sling takes its stones out of it. On Bedrock the compound bow and the tactical crossbow now shoot metal-tipped arrows, as they already did on Java |
 | 1.40.2 | 1.43.1 | Fixed on Java: the days of winter you have lived through and the goal of getting through your first winter were saved under the same name, so one could overwrite the other |
 | 1.40.1 | 1.43.1 | [Trees](#falling-trees) fall at the first cut, wherever you cut them: tall ones, thick ones, bare ones, and ones that grew side by side |
 | 1.40.0 | 1.43.0 | [A steam train](#trains) with passenger and freight cars that runs on rails, a [war chariot](#wagons-and-trailers) for two horses, a [photo camera](#inventions) that takes black and white pictures, and a [record player](#inventions) with three records of its own. |
@@ -225,6 +226,7 @@ These are the game's normal buttons. If you changed yours, use your own.
 | **Flashlight on and off** | Right mouse button | The same |
 | **Put the backpack on, take it off** | B, or right-click with it in your hand, or use its slot in the inventory | Right mouse button with it in your hand to put it on. Crouch, look at your feet and hit to take it off |
 | **Open the backpack** | It is part of the inventory | Crouch, look at your feet, right mouse button |
+| **Wear a quiver, a bag or an ammo box** | Sneak and right-click with it in your hand, or use the [slots for the shoulders](#quiver-and-shoulders) | Crouch and use it. To open it or take it off: crouch, look at your feet and hit with an empty hand |
 | **Open the parachute, let go of it** | Space while you fall, Left Shift | The same |
 | **Open the GPS** | Right mouse button with it in your hand, also while you drive or fly | The same |
 | **Switch the autopilot off** | Any flying key: W, A, S, D or Space | The same |
@@ -1566,6 +1568,31 @@ Craft it from 6 hide or leather and 2 plant fiber or string:
 
 On Java the extra slots are in your own inventory screen, not in the screens of chests and crafting tables. In Creative, use **B** or right-click: the slot is only in the Survival inventory.
 
+### Quiver and shoulders
+
+A **quiver** holds 9 stacks of arrows, of every kind. Every bow and crossbow shoots straight out of it, in your inventory or worn. Craft it
+from 5 hide or leather and 1 plant fiber or string:
+
+| | |
+|---|---|
+| Fiber | Hide |
+| Hide | Hide |
+| Hide | Hide |
+
+You have room over **both shoulders**, beside your backpack. A quiver, an [ammo box](#turrets-and-gear) or a [bag](#bags) goes there. Without a
+backpack one of them fits on your **back** as well. Guns and bows use the ammo in what you wear, and everybody sees it on you.
+
+| | Java | Bedrock |
+|---|---|---|
+| **Put it on** | Into one of the two new slots above the one for the backpack. Or sneak and right-click with it in your hand. Shift-click works for the quiver | Crouch and use it |
+| **Open it while you wear it** | Right-click its slot with an empty hand | Crouch, look at your feet and hit with an empty hand, then choose it. A bag has to come off first |
+| **Take it off** | Out of its slot. Sneak and **B** takes things off your shoulders | Crouch, look at your feet and hit with an empty hand, then choose it |
+
+- Arrows in your inventory go first, then those in the quiver.
+- On Bedrock the bows and crossbow of the game itself only find arrows in your inventory. So while you hold one and have none left, 16 at a time move there out of the quiver. Arrows with a potion effect do not go into the quiver there.
+- When you die they drop with everything in them, unless you keep your inventory.
+- In Creative on Java, use sneak and right-click, and sneak and **B**: the slots are only in the Survival inventory.
+
 ### Parachute
 
 ![Somebody under an open red parachute, and somebody with a blue one on the backpack](docs/parachute.jpg)
@@ -1782,7 +1809,7 @@ There are also [bear traps](#animal-traps) and [barbed wire](#fences).
 |---|---|
 | Sniper Turret | Shoots monsters up to 48 blocks away. Heavy Rounds, 18 damage |
 | Machine Gun Turret | Shoots monsters up to 20 blocks away. Rifle Rounds, 5 damage, very fast |
-| Ammo Box | Holds 27 stacks of ammo, also metal-tipped arrows and loose stones. Guns, turrets and the sling load straight out of it |
+| Ammo Box | Holds 27 stacks of ammo, also metal-tipped arrows and loose stones. Guns, turrets, bows and the sling load straight out of it. You can [wear it](#quiver-and-shoulders) |
 | Bulletproof Vest | Bullets do 60 % less |
 | Combat Helmet | Bullets do 20 % less |
 | Riot Shield | Stops blows, bullets and tasers from the front. Hold the right mouse button on Java, sneak on Bedrock |
@@ -1816,7 +1843,7 @@ Each is made out of the one before it. On Java what is inside moves along into t
 fit into a recipe. Bags do not go into bags.
 
 On Java, use a bag to open it. On Bedrock, using it sets it down: click it to open it, hit it to take it along with everything in it. [Hyenas](#dangerous-animals) smell the food in it.
-The [backpack](#backpack) you wear is something else, and you can carry both.
+The [backpack](#backpack) you wear is something else, and you can carry both. Bags can be [worn](#quiver-and-shoulders) too: sneak and use one.
 
 | | Top row | Middle row | Bottom row | Makes |
 |---|---|---|---|---|

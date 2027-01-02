@@ -1,0 +1,90 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ls.worn": {
+      "geometry": "Geometry.worn",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.worn"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "right_quiver": "q.property('ls:right') == 1 || q.property('ls:right') == 7"
+        },
+        {
+          "right_arrows": "q.property('ls:right') == 7"
+        },
+        {
+          "right_box": "q.property('ls:right') == 2"
+        },
+        {
+          "right_bag1": "q.property('ls:right') == 3"
+        },
+        {
+          "right_bag2": "q.property('ls:right') == 4"
+        },
+        {
+          "right_bag3": "q.property('ls:right') == 5"
+        },
+        {
+          "right_bag4": "q.property('ls:right') == 6"
+        },
+        {
+          "right_strap": "q.property('ls:right') > 0"
+        },
+        {
+          "left_quiver": "q.property('ls:left') == 1 || q.property('ls:left') == 7"
+        },
+        {
+          "left_arrows": "q.property('ls:left') == 7"
+        },
+        {
+          "left_box": "q.property('ls:left') == 2"
+        },
+        {
+          "left_bag1": "q.property('ls:left') == 3"
+        },
+        {
+          "left_bag2": "q.property('ls:left') == 4"
+        },
+        {
+          "left_bag3": "q.property('ls:left') == 5"
+        },
+        {
+          "left_bag4": "q.property('ls:left') == 6"
+        },
+        {
+          "left_strap": "q.property('ls:left') > 0"
+        },
+        {
+          "behind_quiver": "q.property('ls:behind') == 1 || q.property('ls:behind') == 7"
+        },
+        {
+          "behind_arrows": "q.property('ls:behind') == 7"
+        },
+        {
+          "behind_box": "q.property('ls:behind') == 2"
+        },
+        {
+          "behind_bag1": "q.property('ls:behind') == 3"
+        },
+        {
+          "behind_bag2": "q.property('ls:behind') == 4"
+        },
+        {
+          "behind_bag3": "q.property('ls:behind') == 5"
+        },
+        {
+          "behind_bag4": "q.property('ls:behind') == 6"
+        }
+      ]
+    }
+  }
+}

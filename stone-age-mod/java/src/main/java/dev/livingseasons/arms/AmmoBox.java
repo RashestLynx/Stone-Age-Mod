@@ -25,13 +25,13 @@ public class AmmoBox extends Bag {
 	}
 
 	/** A box that is open just now is left alone: what is on the screen would overwrite it. */
-	private static boolean open(Player p, ItemStack box) {
+	static boolean open(Player p, ItemStack box) {
 		return p.containerMenu instanceof Menu m && m.of(box);
 	}
 
 	public static boolean has(Player p, Item what) {
 		if (p.hasInfiniteMaterials()) return true;
-		for (ItemStack s : p.getInventory()) if (s.is(what) || s.getItem() instanceof AmmoBox && !open(p, s) && s.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream().anyMatch(a -> a.is(what))) return true;
+		for (ItemStack s : Worn.carried(p)) if (s.is(what) || s.getItem() instanceof AmmoBox && !open(p, s) && s.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).nonEmptyStream().anyMatch(a -> a.is(what))) return true;
 		return false;
 	}
 
@@ -44,7 +44,7 @@ public class AmmoBox extends Bag {
 			s.shrink(n);
 			got += n;
 		}
-		for (ItemStack s : p.getInventory()) if (got < most && s.getItem() instanceof AmmoBox && !open(p, s)) got += from(s, what, most - got);
+		for (ItemStack s : Worn.carried(p)) if (got < most && s.getItem() instanceof AmmoBox && !open(p, s)) got += from(s, what, most - got);
 		return got;
 	}
 

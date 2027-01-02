@@ -43,6 +43,8 @@ public abstract class InventoryScreenMixin extends AbstractContainerScreen<Inven
 	private void livingSeasons$rows(GuiGraphics g, float partial, int mouseX, int mouseY, CallbackInfo info) {
 		// The frame of the slot for the shield again, one higher.
 		g.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_LOCATION, leftPos + 76, topPos + 43, 76, 61, 18, 18, 256, 256);
+		// And for the shoulders above it.
+		for (int y : new int[]{7, 25}) g.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_LOCATION, leftPos + 76, topPos + y, 76, 61, 18, 18, 256, 256);
 		if (!Backpack.shown(menu)) return;
 		// Room for a title, the three rows of the pockets, the same again, and the hotbar.
 		livingSeasons$bare(g, 83, 8);

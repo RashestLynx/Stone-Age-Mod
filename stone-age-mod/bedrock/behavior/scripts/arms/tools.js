@@ -178,7 +178,7 @@ export function used(p, item) {
   const id = item?.typeId;
   if (id === LOADED) loose(p);
   else if (id === "ls:taser") ready(p, id, 60) && tase(p);
-  else if (id === "ls:ammo_box") ready(p, id, 10) && Gear.open(p);
+  else if (id === "ls:ammo_box" || id === "ls:quiver") ready(p, id, 10) && Gear.open(p);
   else if (id === "ls:tranquilizer_gun") {
     if (!ready(p, id, 40)) return;
     if (!free(p) && !draw(p, "ls:tranquilizer_dart", 1)) return next.set(p.id + id, now() + 10), click(p), say(p, "§cNeeds a Tranquilizer Dart");

@@ -39,15 +39,18 @@
         "brown": "textures/entity/parachute/brown",
         "green": "textures/entity/parachute/green",
         "red": "textures/entity/parachute/red",
-        "black": "textures/entity/parachute/black"
+        "black": "textures/entity/parachute/black",
+        "worn": "textures/entity/ls_worn"
       },
       "geometry": {
         "default": "geometry.ls.backpack",
-        "canopy": "geometry.ls.parachute"
+        "canopy": "geometry.ls.parachute",
+        "worn": "geometry.ls.worn"
       },
       "animations": {
         "worn": "animation.ls.backpack.worn",
-        "opens": "animation.ls.parachute.opens"
+        "opens": "animation.ls.parachute.opens",
+        "beside": "animation.ls.worn.beside"
       },
       "scripts": {
         "pre_animation": [
@@ -58,16 +61,22 @@
         ],
         "animate": [
           "worn",
-          "opens"
+          "opens",
+          "beside"
         ],
         "initialize": [
           "variable.open = 0;"
         ]
       },
       "render_controllers": [
-        "controller.render.ls.backpack",
+        {
+          "controller.render.ls.backpack": "q.property('ls:pack')"
+        },
         {
           "controller.render.ls.parachute": "q.property('ls:open')"
+        },
+        {
+          "controller.render.ls.worn": "q.property('ls:right') + q.property('ls:left') + q.property('ls:behind') > 0"
         }
       ]
     }

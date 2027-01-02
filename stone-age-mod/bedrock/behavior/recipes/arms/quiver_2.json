@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:quiver_2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "ls:hide"
+      }
+    ],
+    "pattern": [
+      "FH",
+      "HH",
+      "HH"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:string"
+      },
+      "H": {
+        "item": "ls:hide"
+      }
+    },
+    "result": {
+      "item": "ls:quiver",
+      "count": 1
+    }
+  }
+}

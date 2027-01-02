@@ -2909,6 +2909,9 @@
     "ls_ammo_box": {
       "textures": "textures/items/arms/ammo_box"
     },
+    "ls_quiver": {
+      "textures": "textures/items/arms/quiver"
+    },
     "ls_tactical_crossbow_empty": {
       "textures": "textures/items/arms/tactical_crossbow_empty"
     },

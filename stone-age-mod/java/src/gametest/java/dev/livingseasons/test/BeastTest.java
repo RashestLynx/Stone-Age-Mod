@@ -319,7 +319,7 @@ public class BeastTest {
 		Player p = person(h, 1, 1);
 		var m = p.inventoryMenu;
 		var pockets = p.getInventory();
-		check(h, m.slots.size() == Backpack.END && !m.slots.get(Backpack.FIRST).isActive(), "there is a slot for the back, and no others without a backpack");
+		check(h, m.slots.size() == Backpack.END + 2 && !m.slots.get(Backpack.FIRST).isActive(), "there is a slot for the back and two for the shoulders, and no others without a backpack");
 		pockets.setItem(3, new ItemStack(Items.COBBLESTONE));
 		m.clicked(36 + 3, 0, ClickType.PICKUP, p);
 		m.clicked(Backpack.BACK, 0, ClickType.PICKUP, p);

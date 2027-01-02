@@ -44,7 +44,7 @@ public class Hyena extends Beast {
 	public static int smells(LivingEntity who) {
 		if (!(who instanceof Player p)) return 0;
 		int far = smell(Backpack.worn(p));
-		for (ItemStack i : p.getInventory()) {
+		for (ItemStack i : dev.livingseasons.arms.Worn.carried(p)) {
 			if (far == SMELLS) break;
 			far = Math.max(far, smell(i));
 		}

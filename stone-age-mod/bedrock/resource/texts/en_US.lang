@@ -1524,6 +1524,7 @@ item.ls:riot_shield=Riot Shield
 item.ls:grappling_hook=Grappling Hook
 item.ls:parachute=Parachute
 item.ls:ammo_box=Ammo Box
+item.ls:quiver=Quiver
 entity.ls:sniper_turret_head.name=Sniper Turret
 entity.ls:machine_gun_turret_head.name=Machine Gun Turret
 entity.ls:parachute.name=Parachute

@@ -52,6 +52,7 @@ import * as WildFruit from "./flint/wildfruit.js";
 import * as Cozy from "./cozy.js";
 import * as LeftHand from "./lefthand.js";
 import * as Backpack from "./backpack.js";
+import * as Worn from "./arms/worn.js";
 import * as Parachute from "./parachute.js";
 import * as Thermometer from "./thermometer.js";
 import * as Flint from "./flint/main.js";
@@ -249,12 +250,14 @@ world.afterEvents.entityHurt.subscribe(({ hurtEntity }) => Camp.hurt(hurtEntity)
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Wounds.died(deadEntity), { entityTypes: ["minecraft:player"] });
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => deadEntity && Workers.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Backpack.died(deadEntity));
+world.afterEvents.entityDie.subscribe(({ deadEntity }) => Worn.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Taming.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Giants.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Ferals.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => Cozy.died(deadEntity));
 world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => StoneAge.died(deadEntity, damageSource));
 world.afterEvents.entityHitBlock.subscribe(({ damagingEntity, hitBlock }) => StoneAge.struck(damagingEntity, hitBlock));
+world.afterEvents.entityHitBlock.subscribe(({ damagingEntity }) => Backpack.struckGround(damagingEntity));
 world.afterEvents.entityHitEntity.subscribe(({ damagingEntity, hitEntity }) => {
   Fridge.struck(damagingEntity, hitEntity);
   Guns.struck(damagingEntity, hitEntity);

@@ -4,6 +4,8 @@ import * as Food from "./food.js";
 import * as Parachute from "./parachute.js";
 import { COLORS } from "./chutewords.js";
 import { smellIn } from "./smell.js";
+import * as Worn from "./arms/worn.js";
+import { choose, takeOff as takeOffWorn } from "./arms/gear.js";
 
 /**
  * Using a backpack puts it on. No pack can add slots to the inventory here, so what is in it opens as a window: crouch,
@@ -58,7 +60,7 @@ export const chuteOf = (p) => (worn(p) ? p.getDynamicProperty(CHUTE) ?? 0 : 0);
 export const setChute = (p, color) => p.setDynamicProperty(CHUTE, color || undefined);
 
 /** How the backpack on the back smells, and any other one that is a thing. */
-export const smellWorn = (p) => (worn(p) && world.getDynamicProperty(scent(worn(p)))) || 0;
+export const smellWorn = (p) => Math.max(Worn.smell(p), (worn(p) && world.getDynamicProperty(scent(worn(p)))) || 0);
 export function smellOfBag(item) {
   const id = isBag(item.typeId) && item.getDynamicProperty(ID);
   return (typeof id === "string" && world.getDynamicProperty(scent(id))) || 0;
@@ -89,6 +91,8 @@ function putOn(p) {
   p.setDynamicProperty(NAME, item.nameTag);
   setChute(p, item.typeId === BAG ? 0 : COLORS.indexOf(item.typeId.slice(WITH.length)) + 1);
   hands.setEquipment(EquipmentSlot.Mainhand, was);
+  // There is room for one thing on the back.
+  if (Worn.get(p, Worn.BEHIND)) takeOffWorn(p, Worn.BEHIND);
   p.playSound("armor.equip_leather");
   p.onScreenDisplay.setActionBar("Backpack on. Crouch and look at your feet: use opens it, a hit takes it off");
 }
@@ -298,7 +302,7 @@ export function tick() {
 
 // ---------------------------------------------------------------- what others see
 
-/** The backpack on the back is a thing of its own that rides along, the way a parrot does. */
+/** What is on the back and the shoulders is a thing of its own that rides along, the way a parrot does. */
 const seen = new Map();
 /** One whose player is gone, or that stayed from before the world was closed, belongs to nobody. */
 function sweep() {
@@ -314,9 +318,14 @@ function paint(p, e) {
   const color = chuteOf(p), open = !!color && Parachute.isOpen(p);
   if (e.getProperty("ls:color") !== color) e.setProperty("ls:color", color);
   if (e.getProperty("ls:open") !== open) e.setProperty("ls:open", open);
+  if (e.getProperty("ls:pack") !== !!worn(p)) e.setProperty("ls:pack", !!worn(p));
+  for (const where of [Worn.RIGHT, Worn.LEFT, Worn.BEHIND]) {
+    const thing = Worn.shown(p, where);
+    if (e.getProperty(`ls:${where}`) !== thing) e.setProperty(`ls:${where}`, thing);
+  }
 }
 function show(p) {
-  const id = worn(p), e = seen.get(p.id);
+  const id = worn(p) || Worn.any(p), e = seen.get(p.id);
   if (e?.isValid) {
     if (id && e.dimension.id === p.dimension.id) paint(p, e);
     if (id && e.dimension.id === p.dimension.id && (system.currentTick % 20 || e.getComponent("minecraft:riding")?.entityRidingOn?.id === p.id)) return;
@@ -326,7 +335,7 @@ function show(p) {
   if (!id || system.currentTick % 20 || p.isSleeping) return;
   try {
     const n = p.dimension.spawnEntity(SHOWN, p.location);
-    if (p.getComponent("minecraft:rideable")?.addRider(n)) seen.set(p.id, n);
+    if (p.getComponent("minecraft:rideable")?.addRider(n)) (seen.set(p.id, n), paint(p, n));
     else n.remove();
   } catch (err) {
     warn("could not be shown", err);
@@ -341,7 +350,15 @@ export function used(player, item) {
 
 export function struck(player, entity) {
   if (entity?.typeId !== STORE || player?.typeId !== "minecraft:player") return;
-  if (out.get(player.id)?.store?.id === entity.id) later(0, () => player.isValid && takeOff(player));
+  if (out.get(player.id)?.store?.id !== entity.id) return;
+  later(0, () => player.isValid && (Worn.any(player) ? choose(player, () => takeOff(player)) : takeOff(player)));
+}
+
+/** Without a backpack the hit goes to the ground at the feet. With something in the hand it is only digging. */
+export function struckGround(player) {
+  if (player?.typeId !== "minecraft:player" || !looksDown(player) || worn(player) || !Worn.any(player)) return;
+  if (player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand)) return;
+  later(0, () => player.isValid && choose(player));
 }
 
 export function opened(player, entity) {

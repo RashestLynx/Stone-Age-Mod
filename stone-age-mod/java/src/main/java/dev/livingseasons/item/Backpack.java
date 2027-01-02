@@ -1,6 +1,7 @@
 package dev.livingseasons.item;
 
 import dev.livingseasons.LivingSeasons;
+import dev.livingseasons.arms.Worn;
 import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
@@ -96,7 +97,7 @@ public class Backpack extends Item {
 
 	/** Whether this is the inventory of somebody with a backpack on. */
 	public static boolean shown(AbstractContainerMenu menu) {
-		return menu instanceof InventoryMenu && menu.slots.get(BACK).hasItem();
+		return menu instanceof InventoryMenu && menu.slots.get(BACK).getItem().is(BACKPACK);
 	}
 
 	public static ItemStack worn(Player p) {
@@ -108,19 +109,33 @@ public class Backpack extends Item {
 		else p.setAttached(WORN, pack);
 	}
 
+	/** Whatever is on the back: a backpack, or else a bag or a quiver. */
+	private static ItemStack any(Player p) {
+		return worn(p).isEmpty() ? Worn.get(p, Worn.BACK) : worn(p);
+	}
+
+	private static void set(Player p, ItemStack s) {
+		wear(p, s.is(BACKPACK) ? s : ItemStack.EMPTY);
+		Worn.put(p, Worn.BACK, s.is(BACKPACK) ? ItemStack.EMPTY : s);
+	}
+
 	static void rustle(Player p) {
 		p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 1, 0.9F);
 	}
 
-	/** On if there is one in the pockets, or else off if there is room for it. */
+	/** On if there is one in the pockets, or else off if there is room for it. Sneaking, it takes off what is on the shoulders. */
 	public static void key(Player p) {
 		if (!p.isAlive() || p.isSpectator() || p.containerMenu != p.inventoryMenu) return;
+		if (p.isShiftKeyDown()) {
+			Worn.off(p);
+			return;
+		}
 		Inventory pockets = p.getInventory();
-		ItemStack pack = worn(p);
+		ItemStack pack = any(p);
 		if (!pack.isEmpty()) {
 			int free = pockets.getFreeSlot();
 			if (free < 0) return;
-			wear(p, ItemStack.EMPTY);
+			set(p, ItemStack.EMPTY);
 			pockets.setItem(free, pack);
 			rustle(p);
 			return;
@@ -137,9 +152,9 @@ public class Backpack extends Item {
 	@Override
 	public InteractionResult use(Level level, Player p, InteractionHand hand) {
 		if (level.isClientSide()) return InteractionResult.SUCCESS;
-		ItemStack pack = p.getItemInHand(hand), was = worn(p);
+		ItemStack pack = p.getItemInHand(hand), was = any(p);
 		p.setItemInHand(hand, was);
-		wear(p, pack);
+		set(p, pack);
 		rustle(p);
 		return InteractionResult.SUCCESS_SERVER.heldItemTransformedTo(was);
 	}
@@ -218,7 +233,7 @@ public class Backpack extends Item {
 
 		@Override
 		public ItemStack getItem(int i) {
-			if (i == 0) return worn(p);
+			if (i == 0) return any(p);
 			Contents in = in();
 			return in == null ? ItemStack.EMPTY : in.getItem(i - 1);
 		}
@@ -236,15 +251,15 @@ public class Backpack extends Item {
 				Contents in = in();
 				return in == null ? ItemStack.EMPTY : in.removeItemNoUpdate(i - 1);
 			}
-			ItemStack pack = worn(p);
-			wear(p, ItemStack.EMPTY);
+			ItemStack pack = any(p);
+			set(p, ItemStack.EMPTY);
 			return pack;
 		}
 
 		@Override
 		public void setItem(int i, ItemStack stack) {
 			if (i == 0) {
-				wear(p, stack);
+				set(p, stack);
 				return;
 			}
 			Contents in = in();
@@ -263,11 +278,11 @@ public class Backpack extends Item {
 
 		@Override
 		public void clearContent() {
-			wear(p, ItemStack.EMPTY);
+			set(p, ItemStack.EMPTY);
 		}
 	}
 
-	/** The slot on the back. */
+	/** The slot on the back, for a backpack or any other bag. */
 	public static class BackSlot extends Slot {
 		public BackSlot(Back back) {
 			super(back, 0, 77, 44);
@@ -275,7 +290,7 @@ public class Backpack extends Item {
 
 		@Override
 		public boolean mayPlace(ItemStack stack) {
-			return stack.is(BACKPACK);
+			return stack.is(BACKPACK) || container instanceof Back back && Worn.fits(back.p, stack);
 		}
 
 		@Override

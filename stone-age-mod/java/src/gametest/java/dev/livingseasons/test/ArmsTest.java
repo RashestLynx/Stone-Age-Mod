@@ -179,7 +179,7 @@ public class ArmsTest {
 			if (hits != 1 || out.getCount() != many.getOrDefault(name, 1) || out.getItem() != Arms.ITEMS.get(name)) c.check(false, name + " is made", hits + " " + out);
 			made.add(name);
 		}
-		c.check(made.equals(Arms.ITEMS.keySet()) && made.size() == 48, "all 48 can be made, each in one way only", made.size());
+		c.check(made.equals(Arms.ITEMS.keySet()) && made.size() == 49, "all 49 can be made, each in one way only", made.size());
 		c.done(helper);
 	}
 

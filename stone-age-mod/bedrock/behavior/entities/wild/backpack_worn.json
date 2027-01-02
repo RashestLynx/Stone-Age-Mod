@@ -19,6 +19,38 @@
           ],
           "default": 0,
           "client_sync": true
+        },
+        "ls:pack": {
+          "type": "bool",
+          "default": true,
+          "client_sync": true
+        },
+        "ls:right": {
+          "type": "int",
+          "range": [
+            0,
+            7
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ls:left": {
+          "type": "int",
+          "range": [
+            0,
+            7
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ls:behind": {
+          "type": "int",
+          "range": [
+            0,
+            7
+          ],
+          "default": 0,
+          "client_sync": true
         }
       }
     },

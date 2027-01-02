@@ -12,6 +12,7 @@ import * as Turret from "./turret.js";
 import * as Tools from "./tools.js";
 import * as Down from "./down.js";
 import * as Gear from "./gear.js";
+import * as Worn from "./worn.js";
 import { add, arrow, free, hand, pay, say, take, wear } from "./hands.js";
 
 /** Everything that is not a gun: what is swung, thrown, launched, laid or carried. */
@@ -39,7 +40,14 @@ export function start() {
 
 export function used(p, item) {
   const id = item?.typeId, h = of(p), now = system.currentTick;
-  if (Down.is(p) || Bags.used(p, item)) return;
+  if (Down.is(p)) return;
+  // Crouching puts it on instead of opening it or setting it down.
+  if (p.isSneaking && Worn.wearable(id)) {
+    if (now < (h.next.wear ?? 0)) return;
+    h.next.wear = now + 8;
+    return void Gear.putOn(p);
+  }
+  if (Bags.used(p, item)) return;
   Tools.used(p, item);
   if (Bombs.isThrown(id)) {
     if (Snares.busy(p)) return;

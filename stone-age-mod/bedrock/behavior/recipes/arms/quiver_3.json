@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ls:quiver_3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:leather"
+      }
+    ],
+    "pattern": [
+      "FH",
+      "HH",
+      "HH"
+    ],
+    "key": {
+      "F": {
+        "item": "ls:plant_fiber"
+      },
+      "H": {
+        "item": "minecraft:leather"
+      }
+    },
+    "result": {
+      "item": "ls:quiver",
+      "count": 1
+    }
+  }
+}

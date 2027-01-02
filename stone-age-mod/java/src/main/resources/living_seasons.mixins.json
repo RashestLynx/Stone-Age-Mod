@@ -32,7 +32,8 @@
     "MoonGravityMixin",
     "MoonFallMixin",
     "LivingEntityMixin",
-    "CrossbowItemMixin"
+    "CrossbowItemMixin",
+    "ProjectileWeaponItemMixin"
   ],
   "client": [
     "client.LivingEntityRendererMixin",

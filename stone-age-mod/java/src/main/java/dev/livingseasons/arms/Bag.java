@@ -1,8 +1,6 @@
 package dev.livingseasons.arms;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
@@ -20,8 +18,9 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
-/** Use it to open it. What is in it stays in it, wherever it goes. */
+/** Use it to open it, sneak and use it to put it on. What is in it stays in it, wherever it goes. */
 public class Bag extends Item {
 	private static final List<MenuType<ChestMenu>> TYPES = List.of(MenuType.GENERIC_9x1, MenuType.GENERIC_9x2, MenuType.GENERIC_9x3, MenuType.GENERIC_9x4, MenuType.GENERIC_9x5, MenuType.GENERIC_9x6);
 	public final int rows;
@@ -35,9 +34,15 @@ public class Bag extends Item {
 	public InteractionResult use(Level level, Player p, InteractionHand hand) {
 		if (level.isClientSide()) return InteractionResult.SUCCESS;
 		ItemStack bag = p.getItemInHand(hand);
-		level.playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 1, 0.9F);
-		p.openMenu(new SimpleMenuProvider((id, pockets, who) -> new Menu(id, pockets, new Contents(bag, rows), hand), bag.getHoverName()));
+		if (p.isSecondaryUseActive() && Worn.on(p, bag)) return InteractionResult.SUCCESS_SERVER.heldItemTransformedTo(ItemStack.EMPTY);
+		open(p, bag, () -> p.getItemInHand(hand) == bag);
 		return InteractionResult.SUCCESS_SERVER;
+	}
+
+	/** Stays open only while it is still where it was. */
+	void open(Player p, ItemStack bag, BooleanSupplier there) {
+		Worn.rustle(p);
+		p.openMenu(new SimpleMenuProvider((id, pockets, who) -> new Menu(id, pockets, new Contents(bag, rows), there), bag.getHoverName()));
 	}
 
 	/** What may be put into it. */
@@ -77,18 +82,18 @@ public class Bag extends Item {
 
 	public static class Menu extends ChestMenu {
 		private final Contents in;
-		private final InteractionHand hand;
+		private final BooleanSupplier there;
 
-		public Menu(int id, Inventory pockets, Contents in, InteractionHand hand) {
+		public Menu(int id, Inventory pockets, Contents in, BooleanSupplier there) {
 			super(TYPES.get(in.getContainerSize() / 9 - 1), id, pockets, in, in.getContainerSize() / 9);
 			this.in = in;
-			this.hand = hand;
+			this.there = there;
 		}
 
-		/** Open for as long as it is in the hand. */
+		/** Open for as long as it is in the hand or worn. */
 		@Override
 		public boolean stillValid(Player p) {
-			return p.getItemInHand(hand) == in.bag && !in.bag.isEmpty();
+			return there.getAsBoolean() && !in.bag.isEmpty();
 		}
 
 		boolean of(ItemStack bag) {

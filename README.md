@@ -10,7 +10,7 @@ Start in the Stone Age and climb back up to today while the seasons change the w
 
 | | Java | Bedrock |
 |---|---|---|
-| **Stone Age Mod** | [⬇ Java 1.40.3](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.43.2](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)<br>for 1.26.30 or newer |
+| **Stone Age Mod** | [⬇ Java 1.41.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-java.jar)<br>for Minecraft 1.21.11 | [⬇ Bedrock 1.44.0](https://github.com/RashestLynx/Stone-Age-Mod/raw/main/stone-age-mod/download/stone-age-mod-bedrock.mcaddon)<br>for 1.26.30 or newer |
 
 **Java** also needs [Fabric](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) for Minecraft 1.21.11. The **Bedrock** file opens in Minecraft by itself.
 

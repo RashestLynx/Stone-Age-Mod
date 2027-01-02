@@ -46,6 +46,7 @@ public class LivingSeasonsClient implements ClientModInitializer {
 		FeralRenderer.register();
 		BeastRenderer.register();
 		BackpackLayer.register();
+		WornLayer.register();
 		ParachuteClient.register();
 		SpaceClient.register();
 		dev.livingseasons.item.Gps.open = () -> Minecraft.getInstance().setScreen(new GpsScreen());

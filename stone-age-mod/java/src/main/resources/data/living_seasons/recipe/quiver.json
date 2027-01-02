@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": [
+      "living_seasons:plant_fiber",
+      "minecraft:string"
+    ],
+    "H": [
+      "living_seasons:hide",
+      "minecraft:leather"
+    ]
+  },
+  "pattern": [
+    "FH",
+    "HH",
+    "HH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "living_seasons:quiver"
+  }
+}

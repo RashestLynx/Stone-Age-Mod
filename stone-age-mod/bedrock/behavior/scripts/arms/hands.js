@@ -1,4 +1,5 @@
 import { EquipmentSlot, ItemStack } from "@minecraft/server";
+import * as Worn from "./worn.js";
 
 /** What somebody holds, uses up and wears out. */
 export const free = (p) => p.getGameMode() === "Creative";
@@ -23,6 +24,8 @@ export const ARROWS = ["copper", "bronze", "bismuth_bronze", "black_bronze", "ir
 
 /** What can be shot, and fits into an Ammo Box. */
 export const BOX = "ls:ammo_box", AMMO = new Set(["ls:pistol_round", "ls:rifle_round", "ls:heavy_round", "ls:shotgun_shell", "ls:musket_ball", "ls:launcher_rocket", "ls:hand_grenade", "ls:tranquilizer_dart", "ls:battery", "minecraft:arrow", ...ARROWS, PEBBLE]);
+/** What holds ammo: what fits into it, and how much. */
+export const HOLDERS = { [BOX]: { name: "Ammo Box", takes: AMMO, most: 1728 }, [Worn.QUIVER]: { name: "Quiver", takes: new Set([...ARROWS, "minecraft:arrow"]), most: 576 } };
 const IN = "ls:in", NAMED = (id) => id.replace(/^.*:/, "").replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
 /** How many of what are in a box. */
@@ -48,16 +51,22 @@ export function fromBox(box, id, most) {
   return n;
 }
 
-export function owns(p, id) {
+const holds = (s, id) => !!HOLDERS[s?.typeId]?.takes.has(id) && content(s)[id] > 0;
+
+/** Whether it is in a box or a quiver, in the pockets or worn. */
+export function stored(p, id) {
   const c = pockets(p);
-  for (let i = 0; i < c.size; i++) {
-    const s = c.getItem(i);
-    if (s?.typeId === id || (s?.typeId === BOX && AMMO.has(id) && content(s)[id])) return true;
-  }
-  return false;
+  for (let i = 0; i < c.size; i++) if (holds(c.getItem(i), id)) return true;
+  return Worn.all(p).some(([, s]) => holds(s, id));
 }
 
-/** Takes up to so many of a thing, out of the pockets first and then out of the boxes in them, and says how many there were. */
+export function owns(p, id) {
+  const c = pockets(p);
+  for (let i = 0; i < c.size; i++) if (c.getItem(i)?.typeId === id) return true;
+  return stored(p, id);
+}
+
+/** Takes up to so many of a thing, out of the pockets first, then out of the boxes and quivers in them, then out of those that are worn, and says how many there were. */
 export function draw(p, id, most) {
   const c = pockets(p);
   let got = 0;
@@ -74,10 +83,15 @@ export function draw(p, id, most) {
   }
   if (AMMO.has(id)) for (let i = 0; i < c.size && got < most; i++) {
     const s = c.getItem(i);
-    if (s?.typeId !== BOX) continue;
+    if (!holds(s, id)) continue;
     const n = fromBox(s, id, most - got);
     if (n) c.setItem(i, s);
     got += n;
+  }
+  if (AMMO.has(id) && got < most) for (const [where, s] of Worn.all(p)) {
+    if (got >= most || !holds(s, id)) continue;
+    got += fromBox(s, id, most - got);
+    Worn.put(p, where, s);
   }
   return got;
 }
